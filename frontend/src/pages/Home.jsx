@@ -51,9 +51,44 @@ const Home = () => {
             </div>
             <nav className="hidden md:flex items-center gap-6">
               <Button variant="ghost" className="text-gray-700 hover:text-[#C22126]">Bus Tickets</Button>
-              <Button variant="ghost" className="text-gray-700 hover:text-[#C22126]">My Bookings</Button>
+              {user && (
+                <Button 
+                  variant="ghost" 
+                  className="text-gray-700 hover:text-[#C22126]"
+                  onClick={() => navigate('/my-bookings')}
+                >
+                  My Bookings
+                </Button>
+              )}
               <Button variant="ghost" className="text-gray-700 hover:text-[#C22126]">Help</Button>
-              <Button className="bg-[#C22126] hover:bg-[#551615] text-white">Sign In</Button>
+              {user ? (
+                <div className="flex items-center gap-3">
+                  <Button 
+                    variant="ghost"
+                    onClick={() => navigate('/profile')}
+                    className="flex items-center gap-2 text-gray-700 hover:text-[#C22126]"
+                  >
+                    <User className="h-4 w-4" />
+                    {user.name}
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    onClick={signOut}
+                    className="border-[#C22126] text-[#C22126] hover:bg-red-50"
+                    size="sm"
+                  >
+                    <LogOut className="h-4 w-4 mr-2" />
+                    Sign Out
+                  </Button>
+                </div>
+              ) : (
+                <Button 
+                  className="bg-[#C22126] hover:bg-[#551615] text-white"
+                  onClick={() => navigate('/signin')}
+                >
+                  Sign In
+                </Button>
+              )}
             </nav>
           </div>
         </div>
