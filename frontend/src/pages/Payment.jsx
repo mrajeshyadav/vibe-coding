@@ -7,10 +7,12 @@ import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { format } from 'date-fns';
 import { useToast } from '../hooks/use-toast';
+import { useAuth } from '../context/AuthContext';
 
 const Payment = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user, saveBooking } = useAuth();
   const [bookingData, setBookingData] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState('card');
   const [processing, setProcessing] = useState(false);
