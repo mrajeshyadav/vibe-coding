@@ -90,6 +90,11 @@ const Payment = () => {
         status: 'confirmed'
       };
       
+      // Save to user's booking history if logged in
+      if (user) {
+        saveBooking(successData);
+      }
+      
       localStorage.setItem('bookingSuccess', JSON.stringify(successData));
       localStorage.removeItem('bookingData');
       localStorage.removeItem('completeBookingData');
