@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calendar, MapPin, ArrowRightLeft, Search, Clock, Shield, Star, TrendingUp } from 'lucide-react';
+import { Calendar, MapPin, ArrowRightLeft, Search, Clock, Shield, Star, TrendingUp, User, LogOut } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent } from '../components/ui/card';
 import { cities, popularRoutes } from '../data/mockData';
 import { format } from 'date-fns';
+import { useAuth } from '../context/AuthContext';
 
 const Home = () => {
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
   const [searchData, setSearchData] = useState({
     from: '',
     to: '',
