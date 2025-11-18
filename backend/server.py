@@ -260,7 +260,7 @@ async def get_dashboard_stats():
             "boarding": boarding,
             "departed": departed,
             "arrived": arrived,
-            "delayed": delayed,
+            "delayed": delayed_flights,
             "cancelled": cancelled
         }
     }
